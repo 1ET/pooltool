@@ -28,6 +28,7 @@ from pooltool.ani.mouse import mouse
 from pooltool.ani.scene import visual
 from pooltool.config import EnvironmentName, settings
 from pooltool.evolution import simulate
+from pooltool.i18n import tr
 from pooltool.layouts import get_rack
 from pooltool.objects.cue.datatypes import Cue
 from pooltool.objects.table.collection import prebuilt_specs
@@ -360,7 +361,7 @@ class ShotViewer(Interface):
     def show(
         self,
         shot_or_shots: System | MultiSystem,
-        title: str = "Press <esc> to continue program execution",
+        title: str | None = None,
         camera_state: CameraState | None = None,
     ):
         """Opens the interactive interface for one or more shots.
@@ -424,7 +425,7 @@ class ShotViewer(Interface):
         else:
             cam.load_state(camera_state)
 
-        self._create_title(title)
+        self._create_title(tr("prompt.continue") if title is None else title)
         self.title_node.show()
 
         if settings.graphics.hud:
@@ -500,7 +501,7 @@ class Game(Interface):
             hud.init()
 
         code_comp_menu = autils.TextOverlay(
-            title="Compiling simulation code...",
+            title=tr("prompt.compile"),
             frame_color=(0, 0, 0, 0.4),
             title_pos=(0, 0, 0),
         )
@@ -519,8 +520,8 @@ class Game(Interface):
         game_type = settings.gameplay.game_type
         game = get_ruleset(game_type, enforce_rules=settings.gameplay.enforce_rules)()
         game.players = [
-            Player("Player 1"),
-            Player("Player 2"),
+            Player(tr("game.player", number=1)),
+            Player(tr("game.player", number=2)),
         ]
 
         table = Table.from_table_specs(prebuilt_specs(settings.gameplay.table_name))

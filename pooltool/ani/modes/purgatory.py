@@ -8,6 +8,7 @@ from pooltool.ani.modes.datatypes import BaseMode, Mode
 from pooltool.ani.mouse import MouseMode, mouse
 from pooltool.ani.scene import SceneController
 from pooltool.config import settings
+from pooltool.i18n import tr
 
 
 class PurgatoryMode(BaseMode):
@@ -39,7 +40,7 @@ class PurgatoryMode(BaseMode):
         self.is_window_active = None
 
         self.dim_overlay = autils.TextOverlay(
-            title="Click to continue...",
+            title=tr("prompt.resume"),
             frame_color=(0, 0, 0, 0.4),
             title_pos=(0, 0, -0.2),
         )

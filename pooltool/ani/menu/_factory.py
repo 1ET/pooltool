@@ -7,6 +7,7 @@ import attrs
 
 from pooltool.ani.menu._datatypes import MenuCheckbox, MenuDropdown, MenuInput
 from pooltool.config import DisplayType, SettingsMetadata, settings
+from pooltool.i18n import tr
 
 
 def create_elements_from_dataclass(
@@ -61,8 +62,11 @@ def _create_integer_input(
     def _process_input(value: str) -> str:
         try:
             numeric_value = int(float(value))
-        except ValueError:
-            raise TypeError("Error. Not an integer.")
+        except (ValueError, OverflowError):
+            raise TypeError(tr("input.integer"))
+
+        if field.name == "fps":
+            numeric_value = max(5, numeric_value)
 
         with settings.write() as s:
             setattr(getattr(s, field_metadata.category), field.name, numeric_value)
@@ -86,8 +90,10 @@ def _create_float_input(
         try:
             numeric_value = float(value)
         except ValueError:
-            raise TypeError("Error. Not a float.")
+            raise TypeError(tr("input.float"))
 
+        if field.name == "volume" and not 0 <= numeric_value <= 1:
+            raise ValueError(tr("input.volume"))
         with settings.write() as s:
             setattr(getattr(s, field_metadata.category), field.name, numeric_value)
 
@@ -108,7 +114,7 @@ def _create_string_input(
         if field.type is not str:
             raise TypeError(f"{value} must be a string.")
         elif len(value) > 20:
-            raise ValueError("Character limit is 20.")
+            raise ValueError(tr("input.limit"))
 
         with settings.write() as s:
             setattr(getattr(s, field_metadata.category), field.name, value)
@@ -150,6 +156,12 @@ def create_menu_element(
             f"Menu element creation not implemented for type {field.type}"
         )
 
+    key = f"settings.{field.name}"
+    field_metadata = attrs.evolve(
+        field_metadata,
+        display_name=tr(key, default=field_metadata.display_name),
+        description=tr(f"{key}.hint", default=field_metadata.description),
+    )
     return _menu_item_fn_lookup[field_metadata.display_type](
         field, field_metadata, current_value
     )

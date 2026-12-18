@@ -5,6 +5,7 @@ from pooltool.ani.action import Action
 from pooltool.ani.globals import Global
 from pooltool.ani.modes.datatypes import BaseMode, Mode
 from pooltool.ani.mouse import MouseMode, mouse
+from pooltool.i18n import tr
 
 
 class GameOverMode(BaseMode):
@@ -34,9 +35,9 @@ class GameOverMode(BaseMode):
 
     def render_game_over_screen(self):
         if (winner := Global.game.shot_info.winner) is not None:
-            title = f"Game over! {winner.name} wins!"
+            title = tr("game.win", winner=winner.name)
         else:
-            title = "Game over! Tie game!"
+            title = tr("game.tie")
 
         self.game_over_menu = autils.TextOverlay(
             title=title,
@@ -47,7 +48,7 @@ class GameOverMode(BaseMode):
 
         self.text = {
             "stat_names": autils.CustomOnscreenText(
-                text="Points\n",
+                text=tr("game.points") + "\n",
                 style=1,
                 fg=(1, 1, 1, 1),
                 shadow=(0, 0, 0, 0.5),

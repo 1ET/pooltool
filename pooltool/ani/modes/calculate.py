@@ -11,6 +11,7 @@ from pooltool.ani.mouse import MouseMode, mouse
 from pooltool.config import settings
 from pooltool.evolution import simulate
 from pooltool.evolution.engine import SimulationEngine
+from pooltool.i18n import tr
 from pooltool.system.datatypes import System
 
 
@@ -27,7 +28,7 @@ class CalculateMode(BaseMode):
         mouse.mode(MouseMode.RELATIVE)
 
         self.shot_sim_overlay = autils.TextOverlay(
-            title="Calculating shot...",
+            title=tr("prompt.calculate"),
             frame_color=(0, 0, 0, 0.4),
             title_pos=(0, 0, -0.2),
         )

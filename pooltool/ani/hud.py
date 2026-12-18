@@ -16,6 +16,7 @@ from pooltool.ani.constants import (
     model_dir,
 )
 from pooltool.ani.globals import Global
+from pooltool.i18n import tr
 from pooltool.objects.ball.datatypes import Ball, BallParams
 from pooltool.objects.cue.datatypes import Cue, CueSpecs
 from pooltool.physics.utils import tip_center_offset
@@ -176,7 +177,7 @@ class Help(BaseHUDElement):
         self.destroy()
 
         self.help_hint = autils.CustomOnscreenText(
-            text="Press 'h' to toggle help",
+            text=tr("hud.toggle"),
             font_name="LABTSECS",
             pos=(-1.55, 0.93),
             scale=menu_text_scale * 0.9,
@@ -201,45 +202,37 @@ class Help(BaseHUDElement):
             text.reparentTo(self.help_node)
             self.row_num += 1
 
-        add("Exit", True)
-        add("Leave - [escape]")
+        add(tr("help.exit"), True)
+        add(tr("help.leave"))
 
-        add("Camera controls", True)
-        add("Rotate - [mouse]")
-        add("Pan - [hold v + mouse]")
-        add("Zoom - [hold left-click + mouse]")
+        add(tr("help.camera"), True)
+        add(tr("help.rotate"))
+        add(tr("help.pan"))
+        add(tr("help.zoom"))
 
-        add("Aim controls", True)
-        add("Enter aim mode - [a]")
-        add("Apply english - [hold e + mouse]")
-        add("Elevate cue - [hold b + mouse]")
-        add("Adjust power - [hold x + mouse]")
-        add("Precise aiming - [hold f + mouse]")
-        add("Raise head - [hold t + mouse]")
+        add(tr("help.aim"), True)
+        add(tr("help.aim_mode"))
+        add(tr("help.spin"))
+        add(tr("help.elevate"))
+        add(tr("help.power"))
+        add(tr("help.precise"))
+        add(tr("help.raise"))
 
-        add("Shot controls", True)
-        add("Stroke - [hold s] (move mouse down then up)")
-        add("Take next shot - [a]")
-        add("Undo shot - [z]")
-        add("Replay shot - [r]")
-        add("Pause shot - [space]")
-        add("Rewind - [hold left-arrow] (must be paused)")
-        add("Fast forward - [hold right-arrow] (must be paused)")
-        add("Slow down - [down-arrow]")
-        add("Speed up - [up-arrow]")
+        add(tr("help.shot"), True)
+        add(tr("help.stroke"))
+        add(tr("help.next"))
+        add(tr("help.undo"))
+        add(tr("help.replay"))
+        add(tr("help.pause"))
+        add(tr("help.rewind"))
+        add(tr("help.forward"))
+        add(tr("help.slower"))
+        add(tr("help.faster"))
 
-        add("Situational controls (not always active)", True)
-        add(
-            "Call shot - [hold c] (mouse, click to confirm ball, mouse, "
-            "click to confirm pocket)"
-        )
-        add(
-            "Move ball - [hold g] (mouse, click confirm ball, mouse, "
-            "click to confirm move",
-        )
-        add(
-            "Cue different ball - [hold q] (mouse, click to confirm)",
-        )
+        add(tr("help.situational"), True)
+        add(tr("help.call"))
+        add(tr("help.move"))
+        add(tr("help.cue"))
 
         self.display = False
         self.help_hint.hide()
@@ -518,7 +511,7 @@ class Jack(BaseHUDElement):
         self.cue_cartoon.wrtReparentTo(self.rotational_point)
 
         self.text = autils.CustomOnscreenText(
-            text="0.00 deg",
+            text=tr("hud.angle", angle=0),
             pos=(-1, -1.4),
             scale=self.text_scale,
             fg=self.text_color,
@@ -528,7 +521,7 @@ class Jack(BaseHUDElement):
         )
 
     def set(self, theta):
-        self.text.setText(f"{theta:.2f} deg")
+        self.text.setText(tr("hud.angle", angle=theta))
         self.rotational_point.setR(theta)
 
     def init(self):
@@ -656,7 +649,7 @@ class BallInHand(BaseHUDElement):
 
         # Create text display for ball in hand status
         self.text = autils.CustomOnscreenText(
-            text="BALL IN HAND",
+            text=tr("hud.hand"),
             pos=(1.55, self.vertical_position),
             scale=self.text_scale,
             fg=self.inactive_color,
