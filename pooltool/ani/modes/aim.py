@@ -22,9 +22,11 @@ from pooltool.ani.modes.datatypes import BaseMode, Mode
 from pooltool.ani.mouse import MouseMode, mouse
 from pooltool.ani.scene import SceneController
 from pooltool.config import settings
+from pooltool.i18n import tr
 from pooltool.objects.cue.render import StrokeRecording
 from pooltool.physics.utils import tip_contact_offset
 from pooltool.ptmath.utils import norm2d
+from pooltool.ruleset.training import Drill, Training
 
 
 class AimMode(BaseMode):
@@ -80,6 +82,13 @@ class AimMode(BaseMode):
         if load_prev_cam:
             cam.load_saved_state(Mode.aim)
 
+        if isinstance(Global.game, Training):
+            self.fix_cue_stick_to_camera()
+            self._update_hud()
+            tasks.register_event("backspace", self.reset_layout)
+            if Global.game.drill == Drill.FREE:
+                tasks.register_event("m", self.remember_layout)
+
         self.register_keymap_event("escape", Action.quit, True)
         self.register_keymap_event("f", Action.fine_control, True)
         self.register_keymap_event("f-up", Action.fine_control, False)
@@ -125,6 +134,19 @@ class AimMode(BaseMode):
             tasks.remove("collision_task")
 
         cam.store_state(Mode.aim, overwrite=True)
+
+    def remember_layout(self):
+        game = Global.game
+        game.layout = self.scene.multisystem.active.copy()
+        game.log.add_msg(tr("training.saved"), sentiment="neutral")
+
+    def reset_layout(self):
+        # Replace only the pending shot. Completed shots stay available for replay.
+        systems = self.scene.multisystem
+        systems.multisystem[-1] = Global.game.layout.copy()
+        self.scene.switch_rendered_system(-1)
+        cue_avoid.init_collisions()
+        Global.mode_mgr.change_mode(Mode.aim)
 
     def aim_task(self, task):
         if self.keymap[Action.view]:

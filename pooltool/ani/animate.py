@@ -35,6 +35,7 @@ from pooltool.objects.table.collection import prebuilt_specs
 from pooltool.objects.table.datatypes import Table
 from pooltool.ruleset import get_ruleset
 from pooltool.ruleset.datatypes import Player, Ruleset
+from pooltool.ruleset.training import Drill, Training, make_layout
 from pooltool.system.datatypes import MultiSystem, System, multisystem
 from pooltool.utils import Run, get_total_memory_usage, human_readable_file_size
 
@@ -487,9 +488,16 @@ class Game(Interface):
         Global.mode_mgr.update_event_baseline()
         Global.mode_mgr.change_mode(Mode.menu)
 
-    def _enter_game(self):
+    def _enter_game(self, drill: Drill | None = None):
         """Close the menu, setup the visualization, and start the game"""
-        if not Global.game or not len(multisystem):
+        if drill is not None:
+            layout = make_layout(drill)
+            if settings.graphics.environment is EnvironmentName.MOON:
+                for ball in layout.balls.values():
+                    ball.params = evolve(ball.params, g=MOON_GRAVITY)
+            self.attach_system(layout)
+            self.attach_ruleset(Training(drill, layout, Player(tr("training.title"))))
+        elif not Global.game or not len(multisystem):
             self._create_system()
 
         MenuRegistry.hide_all()
@@ -510,6 +518,8 @@ class Game(Interface):
         simulate(System.example(), inplace=True)
         code_comp_menu.hide()
 
+        if drill is not None and drill != Drill.FREE:
+            cam.rotate(phi=90 if drill == Drill.CUT else 45, theta=17)
         Global.mode_mgr.change_mode(Mode.aim)
 
     def _create_system(self):

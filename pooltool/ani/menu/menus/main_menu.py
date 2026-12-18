@@ -31,5 +31,12 @@ class MainMenu(BaseMenu):
     def populate(self) -> None:
         self.add_title(self.title)
         self.add_button(self.new_game_button)
+        self.add_button(
+            MenuButton.create(
+                text=tr("training.title"),
+                command=MenuNavigator.go_to_menu("training"),
+                description=tr("training.hint"),
+            )
+        )
         self.add_button(self.settings_button)
         self.add_button(self.quit_button)

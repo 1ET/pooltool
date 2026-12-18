@@ -21,6 +21,7 @@ from pooltool.objects.ball.datatypes import Ball, BallParams
 from pooltool.objects.cue.datatypes import Cue, CueSpecs
 from pooltool.physics.utils import tip_center_offset
 from pooltool.ruleset.datatypes import BallInHandOptions
+from pooltool.ruleset.training import Drill, Training
 from pooltool.utils import panda_path
 from pooltool.utils.strenum import StrEnum, auto
 
@@ -265,6 +266,7 @@ class Help(BaseHUDElement):
 
 class PlayerStats(BaseHUDElement):
     def __init__(self):
+        self._last_shot = -1
         self.top_spot = -0.18
         self.spacer = 0.05
         self.scale1 = 0.06
@@ -308,6 +310,9 @@ class PlayerStats(BaseHUDElement):
             on_screen_text.hide()
 
     def update(self, game):
+        if isinstance(game, Training):
+            self.update_training(game)
+            return
         self.init()
         players = game.players
 
@@ -317,6 +322,45 @@ class PlayerStats(BaseHUDElement):
             color = self.colors["active"] if is_active else self.colors["inactive"]
             self.on_screen.append(
                 self.init_text_object(i, msg, color=color, is_active=is_active)
+            )
+
+    def update_training(self, game: Training):
+        if self.on_screen and self._last_shot == game.shot_number:
+            return
+        self.init()
+        self._last_shot = game.shot_number
+        lines = [
+            tr(f"training.{game.drill}"),
+            tr(f"training.{game.drill}.goal"),
+            tr(
+                "training.stats",
+                wins=game.successes,
+                shots=game.shot_number,
+                rate=game.successes / max(1, game.shot_number),
+                streak=game.streak,
+            ),
+            tr("training.keys.free" if game.drill == Drill.FREE else "training.keys"),
+        ]
+        if game.last_result is not None:
+            result = tr("training.success" if game.last_result else "training.miss")
+            if game.feedback:
+                result += "  " + tr(f"training.{game.feedback}", cm=game.distance_cm)
+            lines.append(result)
+        for i, line in enumerate(lines):
+            color = self.colors["inactive"]
+            if i == 0 or (i == 4 and game.last_result):
+                color = self.colors["active"]
+            elif i == 4:
+                color = (1, 0.65, 0.4, 1)
+            self.on_screen.append(
+                autils.CustomOnscreenText(
+                    text=line,
+                    pos=(1.55, 0.56 - 0.058 * i),
+                    scale=0.048 if i == 0 else 0.036,
+                    fg=color,
+                    shadow=(0, 0, 0, 0.85),
+                    align=TextNode.ARight,
+                )
             )
 
 
