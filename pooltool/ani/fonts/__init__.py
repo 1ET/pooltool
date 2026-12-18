@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from pooltool.ani.globals import Global
+from pooltool.i18n import language
 from pooltool.utils import panda_path
 
 font_paths = {path.stem: path for path in Path(__file__).parent.glob("*.ttf")}
@@ -10,7 +11,9 @@ assert DEFAULT in font_paths, f"{DEFAULT=} is missing"
 
 
 def load_font(name: str | None = None):
-    if name is None:
+    if language() == "zh_CN":
+        name = "NotoSansSC"
+    elif name is None:
         name = DEFAULT
 
     assert name in font_paths, f"{name=} is not a known font"

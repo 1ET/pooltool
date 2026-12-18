@@ -15,6 +15,7 @@ from pooltool.ani.globals import Global
 from pooltool.ani.modes.datatypes import BaseMode, Mode
 from pooltool.ani.mouse import MouseMode, mouse
 from pooltool.ani.scene import SceneController
+from pooltool.i18n import tr
 from pooltool.ruleset.datatypes import BallInHandOptions
 from pooltool.utils import panda_path
 
@@ -54,7 +55,7 @@ class BallInHandMode(BaseMode):
             self.picking = "ball"
             # Show instruction for selecting any ball
             self.instruction_message = autils.TextOverlay(
-                title='Select a ball to move. Click to confirm while holding "g".',
+                title=tr("prompt.select_ball_in_hand"),
                 frame_color=(0, 0, 0, 0.0),
                 title_pos=(0, 0, 0.6),
                 text_fg=(1, 1, 1, FONT_OPACITY),
@@ -64,7 +65,7 @@ class BallInHandMode(BaseMode):
         elif len(Global.game.shot_constraints.movable) == 0:
             # Message indicating no balls are movable
             self.instruction_message = autils.TextOverlay(
-                title="No balls are available to move.",
+                title=tr("prompt.none"),
                 frame_color=(0, 0, 0, 0.0),
                 title_pos=(0, 0, 0.6),
                 text_fg=(1, 1, 1, FONT_OPACITY),
@@ -80,7 +81,7 @@ class BallInHandMode(BaseMode):
             self.picking = "placement"
             # Show instruction for placement since we're already in that phase
             self.instruction_message = autils.TextOverlay(
-                title='Move the ball to a valid position. Click to place while holding "g".',
+                title=tr("prompt.place"),
                 frame_color=(0, 0, 0, 0.0),
                 title_pos=(0, 0, 0.6),
                 text_fg=(1, 1, 1, FONT_OPACITY),
@@ -92,7 +93,7 @@ class BallInHandMode(BaseMode):
             self.picking = "ball"
             # Show instruction for selecting from available balls
             self.instruction_message = autils.TextOverlay(
-                title='Select a ball to move. Click to confirm while holding "g".',
+                title=tr("prompt.select_ball_in_hand"),
                 frame_color=(0, 0, 0, 0.0),
                 title_pos=(0, 0, 0.6),
                 text_fg=(1, 1, 1, FONT_OPACITY),
@@ -165,7 +166,7 @@ class BallInHandMode(BaseMode):
                         self.instruction_message.hide()
 
                     self.instruction_message = autils.TextOverlay(
-                        title='Move the ball to a valid position. Click to place while holding "g".',
+                        title=tr("prompt.place"),
                         frame_color=(0, 0, 0, 0.0),
                         title_pos=(0, 0, 0.6),
                         text_fg=(1, 1, 1, FONT_OPACITY),
@@ -208,7 +209,7 @@ class BallInHandMode(BaseMode):
                             self.instruction_message.hide()
 
                         self.instruction_message = autils.TextOverlay(
-                            title='Select a ball to move. Click to confirm while holding "g".',
+                            title=tr("prompt.select_ball_in_hand"),
                             frame_color=(0, 0, 0, 0.0),
                             title_pos=(0, 0, 0.6),
                             text_fg=(1, 1, 1, FONT_OPACITY),
@@ -225,7 +226,7 @@ class BallInHandMode(BaseMode):
                         self.instruction_message.hide()
 
                     self.instruction_message = autils.TextOverlay(
-                        title="Invalid position! Balls cannot overlap.",
+                        title=tr("prompt.invalid"),
                         frame_color=(0, 0, 0, 0.0),
                         title_pos=(0, 0, 0.6),
                         text_fg=(1, 0.5, 0.5, 0.9),  # Reddish color for error

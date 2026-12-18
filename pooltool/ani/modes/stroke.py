@@ -13,6 +13,7 @@ from pooltool.ani.globals import Global
 from pooltool.ani.modes.datatypes import BaseMode, Mode
 from pooltool.ani.mouse import MouseMode, mouse
 from pooltool.ani.scene import SceneController
+from pooltool.i18n import tr
 
 
 class StrokeMode(BaseMode):
@@ -59,7 +60,7 @@ class StrokeMode(BaseMode):
                 if self.call_shot_message is None:
                     # Create message that appears when shot calling is required
                     self.call_shot_message = autils.TextOverlay(
-                        title='Shot must be called. Hold "c" to call your shot.',
+                        title=tr("prompt.required"),
                         frame_color=(0, 0, 0, 0.3),
                         title_pos=(0, 0, 0.6),
                         text_fg=(1, 1, 1, 0.8),

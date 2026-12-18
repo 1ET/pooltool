@@ -9,6 +9,7 @@ from pooltool.ani.camera import cam
 from pooltool.ani.globals import Global
 from pooltool.ani.modes.datatypes import BaseMode, Mode
 from pooltool.ani.mouse import MouseMode, mouse
+from pooltool.i18n import tr
 
 
 class CamSaveMode(BaseMode):
@@ -43,7 +44,7 @@ class CamSaveMode(BaseMode):
 
     def render_camera_save_buttons(self):
         self.cam_save_slots = autils.TextOverlay(
-            title="Release key with moused hovered over desired save slot",
+            title=tr("prompt.camera_save"),
             frame_color=(0, 0, 0, 0.2),
             title_pos=(0, 0, 0.45),
         )
@@ -55,7 +56,7 @@ class CamSaveMode(BaseMode):
                 text=(
                     f"{slot}",
                     f"{slot}",
-                    "replace" if exists else "write",
+                    tr("camera.replace") if exists else tr("camera.write"),
                     f"{slot}",
                 ),
                 command=lambda: None,

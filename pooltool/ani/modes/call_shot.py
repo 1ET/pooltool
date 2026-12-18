@@ -15,6 +15,7 @@ from pooltool.ani.globals import Global
 from pooltool.ani.modes.datatypes import BaseMode, Mode
 from pooltool.ani.mouse import MouseMode, mouse
 from pooltool.ani.scene import SceneController
+from pooltool.i18n import tr
 from pooltool.objects.ball.render import BallRender
 from pooltool.objects.table.components import Pocket
 from pooltool.utils import panda_path
@@ -61,7 +62,7 @@ class CallShotMode(BaseMode):
         if not Global.game.shot_constraints.call_shot:
             # Show message that calling shot is not required
             self.instruction_message = autils.TextOverlay(
-                title="Calling shot not required for this shot.",
+                title=tr("prompt.optional"),
                 frame_color=(0, 0, 0, 0.0),
                 title_pos=(0, 0, 0.6),
                 text_fg=(1, 1, 1, FONT_OPACITY),
@@ -70,7 +71,7 @@ class CallShotMode(BaseMode):
         else:
             # Show instruction message for ball selection
             self.instruction_message = autils.TextOverlay(
-                title='Select a ball to call. Click to confirm while holding "c".',
+                title=tr("prompt.select_call_shot"),
                 frame_color=(0, 0, 0, 0.0),
                 title_pos=(0, 0, 0.6),
                 text_fg=(1, 1, 1, FONT_OPACITY),
@@ -110,7 +111,7 @@ class CallShotMode(BaseMode):
                 self.instruction_message.hide()
 
             self.instruction_message = autils.TextOverlay(
-                title="Calling shot not required for this shot.",
+                title=tr("prompt.optional"),
                 frame_color=(0, 0, 0, 0.0),
                 title_pos=(0, 0, 0.6),
                 text_fg=(1, 1, 1, FONT_OPACITY),
@@ -141,7 +142,7 @@ class CallShotMode(BaseMode):
                     self.instruction_message.hide()
 
                 self.instruction_message = autils.TextOverlay(
-                    title='Now select a pocket. Click to confirm while holding "c".',
+                    title=tr("prompt.pocket"),
                     frame_color=(0, 0, 0, 0.0),
                     title_pos=(0, 0, 0.6),
                     text_fg=(1, 1, 1, FONT_OPACITY),
@@ -161,7 +162,7 @@ class CallShotMode(BaseMode):
                 player = Global.game.active_player.name
                 ball_id = self.closest_ball._ball.id
                 pock_id = self.closest_pocket.id
-                msg = f"{player} called the {ball_id} in the '{pock_id}' pocket"
+                msg = tr("game.call", player=player, ball=ball_id, pocket=pock_id)
                 Global.game.log.add_msg(msg, sentiment="neutral")
                 Global.game.shot_constraints.pocket_call = self.closest_pocket.id
 

@@ -9,6 +9,7 @@ from pooltool.ani.camera import cam
 from pooltool.ani.globals import Global
 from pooltool.ani.modes.datatypes import BaseMode, Mode
 from pooltool.ani.mouse import MouseMode, mouse
+from pooltool.i18n import tr
 
 
 class CamLoadMode(BaseMode):
@@ -46,7 +47,7 @@ class CamLoadMode(BaseMode):
 
     def render_camera_load_buttons(self):
         self.cam_load_slots = autils.TextOverlay(
-            title="Release key with moused hovered over desired save slot",
+            title=tr("prompt.camera_load"),
             frame_color=(0, 0, 0, 0.2),
             title_pos=(0, 0, 0.45),
         )
@@ -55,7 +56,12 @@ class CamLoadMode(BaseMode):
         for slot in range(1, 10):
             exists = f"save_{slot}" in cam.states
             button = self.cam_load_slots.add_button(
-                text=(f"{slot}", f"{slot}", "load" if exists else "empty", f"{slot}"),
+                text=(
+                    f"{slot}",
+                    f"{slot}",
+                    tr("camera.load") if exists else tr("camera.empty"),
+                    f"{slot}",
+                ),
                 command=lambda: None,
                 scale=0.1,
                 text_scale=0.6,

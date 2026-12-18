@@ -78,6 +78,7 @@ class TextOverlay:
         """Add a button at a location based on self.next_x and self.next_y"""
         button = DirectButton(
             text=text,
+            text_font=load_font(),
             command=command,
             text_align=TextNode.ACenter,
             **kwargs,

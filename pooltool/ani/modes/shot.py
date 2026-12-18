@@ -11,6 +11,7 @@ from pooltool.ani.modes.datatypes import BaseMode, Mode
 from pooltool.ani.mouse import MouseMode, mouse
 from pooltool.ani.playback import PlaybackState, ShotPlayback
 from pooltool.ani.scene import RENDER_DT
+from pooltool.ruleset.training import Drill, Training
 
 
 class ShotMode(BaseMode):
@@ -153,7 +154,11 @@ class ShotMode(BaseMode):
                     self.scene.switch_rendered_system(multisystem_idx=-1)
                     self.scene.system.resample(RENDER_DT)
 
-                new_system = multisystem.active.copy()
+                game = Global.game
+                if isinstance(game, Training) and game.drill != Drill.FREE:
+                    new_system = game.layout.copy()
+                else:
+                    new_system = multisystem.active.copy()
 
                 for ball, old_render in zip(
                     new_system.balls.values(), self.scene.balls.values()

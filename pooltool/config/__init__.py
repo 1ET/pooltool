@@ -69,6 +69,7 @@ def settings_field(*args, **kwargs) -> Any:
 
 @attrs.define(kw_only=True)
 class SystemConfig:
+    language: str = "zh_CN"
     show_frame_rate: bool = True
     window_width: int = 1400
     sync_video: bool = False

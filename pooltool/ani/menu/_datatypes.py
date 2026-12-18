@@ -33,6 +33,7 @@ import pooltool.ani.utils as autils
 from pooltool.ani.constants import logo_paths, model_dir
 from pooltool.ani.fonts import load_font
 from pooltool.ani.globals import Global
+from pooltool.i18n import tr
 from pooltool.utils import panda_path
 from pooltool.utils.strenum import StrEnum
 
@@ -225,7 +226,7 @@ class MenuText:
             relief=None,
             text_fg=TEXT_COLOR,
             text_align=TextNode.ALeft,
-            text_font=None,
+            text_font=load_font(),
         )
 
         return cls(text=text, wrapped_text=wrapped_text, label=label)
@@ -286,6 +287,7 @@ class MenuDropdown:
             popupMarker_scale=0.6,
             popupMarker_image=_load_image_as_plane(MENU_ASSETS / "dropdown_marker.png"),
             popupMarker_relief=None,
+            item_text_font=load_font(button_font),
             item_pad=(0.2, 0.2),
             command=command,
         )
@@ -325,15 +327,26 @@ class MenuDropdown:
         button_font: str = BUTTON_FONT,
     ) -> MenuDropdown:
         """Create a MenuDropdown from a StrEnum class"""
-        options = [member.value for member in enum_class]
-        initial_selection_str = initial_selection.value if initial_selection else ""
+        labels = {
+            member.value: tr(
+                f"option.{enum_class.__name__}.{member.name}", default=member.value
+            )
+            for member in enum_class
+        }
+        values = {label: value for value, label in labels.items()}
+
+        def select(label: str) -> None:
+            if command is not None:
+                command(values[label])
 
         return cls.create(
             name=name,
-            options=options,
-            initial_selection=initial_selection_str,
+            options=list(values),
+            initial_selection=labels[initial_selection.value]
+            if initial_selection
+            else "",
             description=description,
-            command=command,
+            command=select,
             title_font=title_font,
             button_font=button_font,
         )
@@ -474,7 +487,8 @@ class MenuInput:
 
         message = DirectLabel(
             frameColor=INFO_COLOR,
-            text="Enter to confirm. Esc to cancel.",
+            text=tr("input.hint"),
+            text_font=load_font(),
             scale=INFO_TEXT_SCALE,
             parent=Global.aspect2d,
             text_fg=TEXT_COLOR,
@@ -563,9 +577,7 @@ class MenuInput:
         def hide_error(task):
             self.message.hide()
             self.message["frameColor"] = INFO_COLOR  # Reset to original color
-            self.message["text"] = (
-                "Enter to confirm. Esc to cancel."  # Reset to original text
-            )
+            self.message["text"] = tr("input.hint")  # Reset to original text
 
         tasks.add_later(3.0, hide_error, self._task_name)
 
@@ -1050,6 +1062,8 @@ class BaseMenu(ABC):
         self.hover_msg = DirectLabel(
             frameColor=INFO_COLOR,
             text=msg,
+            text_font=load_font(),
+            text_wordwrap=22,
             scale=INFO_TEXT_SCALE,
             parent=Global.aspect2d,
             text_fg=TEXT_COLOR,
